@@ -1,0 +1,30 @@
+{
+  "name": "payflow",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "npm@11.12.1",
+  "engines": {
+    "node": ">=20.5.0 <25",
+    "npm": ">=10"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @payflow/shared && npm run build -w @payflow/api && npm run build -w @payflow/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md,yml,yaml,tf}\"",
+    "test": "npm run test --workspaces --if-present",
+    "dev:api": "npm run build -w @payflow/shared && npm run start:dev -w @payflow/api",
+    "dev:web": "npm run build -w @payflow/shared && npm run dev -w @payflow/web"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4"
+  }
+}

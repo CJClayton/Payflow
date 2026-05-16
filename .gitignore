@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.env
+*.log
+
+# Local npm cache used during validation.
+.npm-cache/
+
+# Build output generated inside workspace packages/apps.
+apps/*/dist/
+packages/*/dist/
